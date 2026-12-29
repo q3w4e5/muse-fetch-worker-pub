@@ -58,7 +58,7 @@ class H(BaseHTTPRequestHandler):
         url=q.get("url",[""])[0]; p=urllib.parse.urlparse(url)
         if p.scheme not in ("http","https") or not p.hostname or not public_host(p.hostname):
             return self.send_json(400,{"error":"bad url"})
-        status,j=http_json("POST","https://api.steel.dev/v1/scrape",{"Content-Type":"application/json","steel-api-key":key},{"url":url,"format":["markdown"]},timeout=90)
+        status,j=http_json("POST","https://api.steel.dev/v1/scrape",{"Content-Type":"application/json","steel-api-key":key},{"url":url,"format":["markdown"],"projectId":os.environ.get("STEEL_PROJECT_ID","")},timeout=90)
         content=""
         if isinstance(j,dict):
             c=j.get("content") or {}
