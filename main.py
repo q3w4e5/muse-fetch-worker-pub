@@ -63,7 +63,7 @@ class H(BaseHTTPRequestHandler):
         if isinstance(j,dict):
             c=j.get("content") or {}
             content=(c.get("markdown") or "") if isinstance(c,dict) else (c if isinstance(c,str) else "")
-        return self.send_json(200,{"api_status":status,"url":url,"text_len":len(content),"snippet":content[:300],"error"j) if status!=200 else None})
+        return self.send_json(200,{"api_status":status,"url":url,"text_len":len(content),"snippet":content[:300],"error":j) if status!=200 else None})
     def gemini(self,q):
         key=os.environ.get("GEMINI_API_KEY","")
         if not key: return self.send_json(503,{"error":"no gemini key"})
