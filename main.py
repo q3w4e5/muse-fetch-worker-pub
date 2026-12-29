@@ -28,7 +28,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u=urllib.parse.urlparse(self.path); q=urllib.parse.parse_qs(u.query)
         if u.path=="/health":
-            return self.send_json(200,{"ok":True,"service":"muse-fetch-worker","keys":{k:bool(os.environ.get(k)) for k in ("STEEL_API_KEY","GEMINI_API_KEY","E2B_API_KEY")}})
+            return self.send_json(200,{"ok":True,"service":"muse-fetch-worker","keys":{k:bool(os.environ.get(k)) for k in ("STEEL_API_KEY","GEMINI_API_KEY","E2B_API_KEY")},"steel_key_len":len(os.environ.get("STEEL_API_KEY","")),"steel_key_head":os.environ.get("STEEL_API_KEY","")[:7]})
         if TOKEN and q.get("token",[""])[0]!=TOKEN: return self.send_json(401,{"error":"bad token"})
         if u.path=="/fetch": return self.fetch(q)
         if u.path=="/steel": return self.steel(q)
